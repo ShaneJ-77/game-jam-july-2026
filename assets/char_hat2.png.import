@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://f2t4g5ntr711"
-path="res://.godot/imported/char_hat1.png-f16db6ce029903e593288a8b998e84c8.ctex"
+uid="uid://nw8hebkfmvhg"
+path="res://.godot/imported/char_hat2.png-5be869ebf1e2e6b9ae5110ac7740a63e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://july game jam/char_hat1.png"
-dest_files=["res://.godot/imported/char_hat1.png-f16db6ce029903e593288a8b998e84c8.ctex"]
+source_file="res://assets/char_hat2.png"
+dest_files=["res://.godot/imported/char_hat2.png-5be869ebf1e2e6b9ae5110ac7740a63e.ctex"]
 
 [params]
 
