@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c55w2psqbi7uy" path="res://assets/sparkle1.png" id="6_4d7sh"]
 [ext_resource type="Texture2D" uid="uid://ciib5lrnlbeyl" path="res://assets/sparkle2.png" id="7_ir8iy"]
 [ext_resource type="Texture2D" uid="uid://ddubgpic3ujvm" path="res://assets/sparkle3.png" id="8_hqns4"]
+[ext_resource type="Script" uid="uid://bdgbkmf7hqoe1" path="res://score_label.gd" id="9_4d7sh"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_epypp"]
 
@@ -5675,7 +5676,25 @@ sprite_frames = SubResource("SpriteFrames_lbmpy")
 position = Vector2(-0.00024414063, 0.00012207031)
 shape = SubResource("RectangleShape2D_lbmpy")
 
+[node name="UserInterface" type="Control" parent="." unique_id=641917460]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1150.0
+offset_bottom = 638.0
+
+[node name="ScoreLabel" type="Label" parent="UserInterface" unique_id=966068274]
+layout_mode = 0
+offset_left = 514.0
+offset_top = 20.0
+offset_right = 575.0
+offset_bottom = 43.0
+scale = Vector2(1.7759056, 1.7759056)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Score: 0"
+script = ExtResource("9_4d7sh")
+
 [connection signal="body_entered" from="Treasure" to="Treasure" method="_on_body_entered"]
+[connection signal="body_entered" from="Treasure" to="UserInterface/ScoreLabel" method="_on_treasure_body_entered"]
 
 [editable path="CharacterBody2D"]
 [editable path="Skull"]
