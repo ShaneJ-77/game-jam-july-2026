@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://je86y28ah61y"]
+
+[ext_resource type="Script" uid="uid://2qy7il6jpqpx" path="res://character_body_2d.gd" id="1_ghijl"]
+[ext_resource type="Texture2D" uid="uid://f2t4g5ntr711" path="res://july game jam/char_hat1.png" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://bn521evg3owwa" path="res://july game jam/char_hat2_left.png" id="2_ghijl"]
+[ext_resource type="Texture2D" uid="uid://bnu3e8gvmsrb" path="res://july game jam/char_hat1_left.png" id="3_dd465"]
+[ext_resource type="Texture2D" uid="uid://nw8hebkfmvhg" path="res://july game jam/char_hat2.png" id="3_ghijl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lbmpy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ij6vw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_dd465")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ghijl")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ij6vw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ghijl")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 3.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1919236458]
+script = ExtResource("1_ghijl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=352331135]
+visible = false
+texture = ExtResource("1_ij6vw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1852158079]
+sprite_frames = SubResource("SpriteFrames_lbmpy")
+animation = &"idle_left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=905415702]
