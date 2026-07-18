@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://je86y28ah61y"]
 
 [ext_resource type="Script" uid="uid://2qy7il6jpqpx" path="res://character_body_2d.gd" id="1_ghijl"]
-[ext_resource type="Texture2D" uid="uid://f2t4g5ntr711" path="res://july game jam/char_hat1.png" id="1_ij6vw"]
-[ext_resource type="Texture2D" uid="uid://bn521evg3owwa" path="res://july game jam/char_hat2_left.png" id="2_ghijl"]
-[ext_resource type="Texture2D" uid="uid://bnu3e8gvmsrb" path="res://july game jam/char_hat1_left.png" id="3_dd465"]
-[ext_resource type="Texture2D" uid="uid://nw8hebkfmvhg" path="res://july game jam/char_hat2.png" id="3_ghijl"]
+[ext_resource type="Texture2D" uid="uid://f2t4g5ntr711" path="res://assets/char_hat1.png" id="1_ij6vw"]
+[ext_resource type="Texture2D" uid="uid://bn521evg3owwa" path="res://assets/char_hat2_left.png" id="2_ghijl"]
+[ext_resource type="Texture2D" uid="uid://bnu3e8gvmsrb" path="res://assets/char_hat1_left.png" id="3_dd465"]
+[ext_resource type="Texture2D" uid="uid://nw8hebkfmvhg" path="res://assets/char_hat2.png" id="3_ghijl"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lbmpy"]
 animations = [{
@@ -39,6 +39,9 @@ animations = [{
 "speed": 3.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(165, 201)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1919236458]
 script = ExtResource("1_ghijl")
 
@@ -51,3 +54,5 @@ sprite_frames = SubResource("SpriteFrames_lbmpy")
 animation = &"idle_left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=905415702]
+position = Vector2(4.5, -0.5)
+shape = SubResource("RectangleShape2D_0e48y")
