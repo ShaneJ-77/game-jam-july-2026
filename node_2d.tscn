@@ -2,7 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://b7mf3w4npcgf2" path="res://assets/dungeon_tilesheet.png" id="1_0e48y"]
 [ext_resource type="PackedScene" uid="uid://je86y28ah61y" path="res://character_body_2d.tscn" id="2_epypp"]
-[ext_resource type="Texture2D" uid="uid://cmo0na3at242w" path="res://assets/skull_color.png" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://b1skqr03chvpk" path="res://item.tscn" id="3_epypp"]
+[ext_resource type="Texture2D" uid="uid://cmo0na3at242w" path="res://assets/skull_color.png" id="4_0hol4"]
+[ext_resource type="Script" uid="uid://bnvu4vopdrlh1" path="res://treasure.gd" id="5_rj586"]
+[ext_resource type="Texture2D" uid="uid://c55w2psqbi7uy" path="res://assets/sparkle1.png" id="6_4d7sh"]
+[ext_resource type="Texture2D" uid="uid://ciib5lrnlbeyl" path="res://assets/sparkle2.png" id="7_ir8iy"]
+[ext_resource type="Texture2D" uid="uid://ddubgpic3ujvm" path="res://assets/sparkle3.png" id="8_hqns4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_epypp"]
 
@@ -5598,8 +5603,25 @@ texture = ExtResource("1_0e48y")
 [sub_resource type="TileSet" id="TileSet_t31t1"]
 sources/0 = SubResource("TileSetAtlasSource_epypp")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sude3"]
-size = Vector2(48.5, 45)
+[sub_resource type="SpriteFrames" id="SpriteFrames_lbmpy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_4d7sh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ir8iy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hqns4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbmpy"]
+size = Vector2(136.91357, 158.53143)
 
 [node name="Node2D" type="Node2D" unique_id=36046277]
 
@@ -5611,6 +5633,7 @@ tile_set = SubResource("TileSet_0e48y")
 top_level = true
 position = Vector2(574, 396)
 scale = Vector2(0.38528174, 0.38528174)
+collision_layer = 9
 collision_mask = 6
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=364044679]
@@ -5623,18 +5646,36 @@ visible = false
 tile_map_data = PackedByteArray("AAAbABoAAAAOAA0AADAbABsAAAAOAAwAADAcABoAAAANAA0AADAcABsAAAANAAwAADAdABoAAAAMAA0AADAdABsAAAAMAAwAADAeABoAAAAPAA0AADAeABsAAAAPAAwAADAfABoAAAAOAA0AADAfABsAAAAOAAwAADAgABoAAAANAA0AADAgABsAAAANAAwAADAhABoAAAAMAA0AADAhABsAAAAMAAwAADAiABoAAAAPAA0AADAiABsAAAAPAAwAADAjABoAAAAOAA0AADAjABsAAAAOAAwAADAkABoAAAANAA0AADAkABsAAAANAAwAADAlABoAAAAMAA0AADAlABsAAAAMAAwAADAmABoAAAAPAA0AADAmABsAAAAPAAwAADAnABoAAAAOAA0AADAnABsAAAAOAAwAADAoABoAAAANAA0AADAoABsAAAANAAwAADApABoAAAAMAA0AADApABsAAAAMAAwAADAqABoAAAAPAA0AADAqABsAAAAPAAwAADArABoAAAAOAA0AADArABsAAAAOAAwAADAsABoAAAANAA0AADAsABsAAAANAAwAADAtABoAAAAMAA0AADAtABsAAAAMAAwAADAuABoAAAAPAA0AADAuABsAAAAPAAwAADAvABoAAAAOAA0AADAvABsAAAAOAAwAADAwABoAAAANAA0AADAwABsAAAANAAwAADA=")
 tile_set = SubResource("TileSet_t31t1")
 
-[node name="Skull" type="RigidBody2D" parent="." unique_id=1964979299 groups=["Items"]]
-collision_mask = 7
-mass = 5.0
-gravity_scale = 0.0
-lock_rotation = true
+[node name="Skull" parent="." unique_id=1640170913 groups=["Item"] instance=ExtResource("3_epypp")]
+collision_layer = 0
+
+[node name="Sprite2D" parent="Skull" index="0" unique_id=467743632]
+texture = ExtResource("4_0hol4")
+
+[node name="Treasure" type="Area2D" parent="." unique_id=1567352722]
+visible = false
+position = Vector2(520.00006, 211)
+scale = Vector2(0.27754736, 0.27754736)
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("5_rj586")
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Skull" unique_id=1788278322]
-position = Vector2(521.00006, 211)
-scale = Vector2(0.35357141, 0.3898304)
-texture = ExtResource("3_epypp")
+[node name="Timer" type="Timer" parent="Treasure" unique_id=333925913]
+one_shot = true
+ignore_time_scale = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Skull" unique_id=342196089]
-position = Vector2(519.75, 210.5)
-shape = SubResource("RectangleShape2D_sude3")
+[node name="Sprite2D" type="Sprite2D" parent="Treasure" unique_id=676981497]
+texture = ExtResource("6_4d7sh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Treasure" unique_id=1071538654]
+sprite_frames = SubResource("SpriteFrames_lbmpy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Treasure" unique_id=299035186]
+position = Vector2(-0.00024414063, 0.00012207031)
+shape = SubResource("RectangleShape2D_lbmpy")
+
+[connection signal="body_entered" from="Treasure" to="Treasure" method="_on_body_entered"]
+
+[editable path="CharacterBody2D"]
+[editable path="Skull"]
