@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://do3tewln3enwt"]
+
+[ext_resource type="Script" uid="uid://bnvu4vopdrlh1" path="res://treasure.gd" id="1_0ty3e"]
+[ext_resource type="Texture2D" uid="uid://c55w2psqbi7uy" path="res://assets/sparkle1.png" id="2_67pav"]
+[ext_resource type="Texture2D" uid="uid://ciib5lrnlbeyl" path="res://assets/sparkle2.png" id="3_2hyda"]
+[ext_resource type="Texture2D" uid="uid://ddubgpic3ujvm" path="res://assets/sparkle3.png" id="4_t6eoc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lbmpy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_67pav")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2hyda")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_t6eoc")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbmpy"]
+size = Vector2(136.91357, 158.53143)
+
+[node name="Treasure_TrainCar" type="Area2D" unique_id=1432776650]
+visible = false
+z_index = 1
+scale = Vector2(0.27754736, 0.27754736)
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_0ty3e")
+metadata/_edit_group_ = true
+
+[node name="Timer" type="Timer" parent="." unique_id=265108585]
+one_shot = true
+ignore_time_scale = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=548456366]
+modulate = Color(0.9490196, 0.019607844, 0.4, 1)
+texture = ExtResource("2_67pav")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1576356546]
+sprite_frames = SubResource("SpriteFrames_lbmpy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=448629524]
+position = Vector2(-0.00024414063, 0.00012207031)
+shape = SubResource("RectangleShape2D_lbmpy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered" flags=6]

@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var _animated_sprite = $AnimatedSprite2D
+	
 
 const PUSH_FORCE = 100
 const MAX_PUSH_VELOCITY = 10
