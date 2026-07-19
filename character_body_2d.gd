@@ -23,6 +23,7 @@ func _physics_process(_delta: float) -> void:
 		var collision_item = collision.get_collider() as Item
 		if collision_item:
 			collision_item.apply_impact(velocity)
+			
 		#var collision_treasure = collision.get_collider() as Treasure
 		#if collision_treasure: 
 			#pass
